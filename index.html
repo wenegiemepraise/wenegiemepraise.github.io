@@ -1,0 +1,30 @@
+---
+layout: page
+heading: Hi, I'm Praise.
+---
+<p>I'm a final-year Business Information Systems student at University College Cork. I spent nine months as a Software Development Engineer intern at <strong>AWS CloudWatch</strong> in Dublin.</p>
+
+<p>I work on observability and distributed systems: how telemetry is collected, moved and stored, and how to make large systems easier to debug and harder to break.</p>
+
+<h2>What I've worked on</h2>
+<ul>
+  <li><strong>Prometheus telemetry in OTel Container Insights (Go, Kubernetes).</strong> I worked on bringing Prometheus metrics into OTel Container Insights on EKS. The CloudWatch agent scrapes the targets described by ServiceMonitor and PodMonitor objects, with no Prometheus operator to run (<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-addon-custom-telemetry/">AWS announcement</a>). On top of that, I added a per-node allocation strategy to the target allocator, so each agent in the DaemonSet scrapes the targets on its own node instead of pulling metrics across nodes and Availability Zones.</li>
+  <li><strong>Telemetry on EKS and ECS.</strong> EFA metrics on EKS, container health metrics on ECS, and end-to-end tests against live clusters.</li>
+  <li><strong>OpenTelemetry Operator.</strong> I found and reported a bug where the target allocator generated from a collector skipped the <code>--annotations-filter</code> (<a href="https://github.com/open-telemetry/opentelemetry-operator/issues/5996">#5996</a>, now fixed).</li>
+  <li><strong>Research.</strong> Whether telling an LLM where a business is heading changes how it fixes Kubernetes faults. <a href="{{ '/blog/' | relative_url }}">Read the blog.</a></li>
+</ul>
+
+<h2>Right now</h2>
+<p>I'm working on two research projects with senior lecturers: one on AI ethics and governance, and one on board diversity and EDI policies. I'm also practising for IrlCPC.</p>
+
+<p>Outside of software, I sprint competitively and tutor at a chess club.</p>
+
+<h2>Blogs</h2>
+<ul class="post-list">
+  {% for post in site.posts limit: 5 %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </li>
+  {% endfor %}
+</ul>

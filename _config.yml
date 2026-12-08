@@ -1,0 +1,11 @@
+title: Praise Wenegieme
+description: Software engineer working on observability and distributed systems.
+url: "https://wenegiemepraise.github.io"
+baseurl: ""
+permalink: /blog/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  toc_levels: "2"
+exclude:
+  - README.md
